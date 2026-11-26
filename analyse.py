@@ -42,7 +42,16 @@ def getUserName():
 def welcomeMessage (name) :
     print("hello, ", name)
 
+#get text from file
+def getArticle ():
+    f = open("files/article.txt","r")
+    rawText = f.read()
+    f.close()
+    # replace spaces to empty spaces so we dot have a patagraph in our text
+    return rawText.replace("\n", "").replace("\r", "")
+
 welcomeUser()
 userName = getUserName()
 welcomeMessage(userName)
-
+articleTextRaw = getArticle()
+print(articleTextRaw)
