@@ -1,4 +1,5 @@
 from random_username.generate import generate_username
+from nltk.tokenize import sent_tokenize, word_tokenize
 
 # welcome user 
 def welcomeUser () :
@@ -47,11 +48,33 @@ def getArticle ():
     f = open("files/article.txt","r")
     rawText = f.read()
     f.close()
-    # replace spaces to empty spaces so we dot have a patagraph in our text
+    # replace spaces to empty spaces so we dont have a patagraph in our text
     return rawText.replace("\n", "").replace("\r", "")
 
+#extract sentences 
+def tokenizeSentences(rawText):
+    return sent_tokenize(rawText)
+
+#extract words from list of sentences
+def tokenizeWords (sentences):
+    words = []
+    for sentence in sentences:
+        words.extend(word_tokenize(sentence))
+    return words
+    
+
+
+
+# Geting user details 
 welcomeUser()
 userName = getUserName()
 welcomeMessage(userName)
+
+#Extract and tokenize Text
 articleTextRaw = getArticle()
-print(articleTextRaw)
+articleSentences = tokenizeSentences(articleTextRaw)
+articleWord = tokenizeWords(articleSentences)
+
+#print for testing
+print(articleWord)
+print(len(articleWord))
