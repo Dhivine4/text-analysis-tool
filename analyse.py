@@ -1,5 +1,6 @@
 from random_username.generate import generate_username
 from nltk.tokenize import sent_tokenize, word_tokenize
+import re
 
 # welcome user 
 def welcomeUser () :
@@ -61,10 +62,16 @@ def tokenizeWords (sentences):
     for sentence in sentences:
         words.extend(word_tokenize(sentence))
     return words
-    
 
-
-
+# get key sentences based on search patterns of key words
+def extractKeySen (sentences, searchPattern):
+    matchedSen = []
+    for sentence in sentences:
+        #if sentences matches patterns add to matchedSen
+        if re.search(searchPattern, sentence.lower()):
+            matchedSen.append(sentence)
+    return matchedSen
+  
 # Geting user details 
 welcomeUser()
 userName = getUserName()
@@ -75,6 +82,9 @@ articleTextRaw = getArticle()
 articleSentences = tokenizeSentences(articleTextRaw)
 articleWord = tokenizeWords(articleSentences)
 
+#analysing 
+searchPattern = "[0-9]|[%$£€]|investor|market|stock|profit|loss"
+keySentences = extractKeySen(articleSentences, searchPattern)
+
 #print for testing
-print(articleWord)
-print(len(articleWord))
+print(keySentences)
