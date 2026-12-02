@@ -71,6 +71,14 @@ def extractKeySen (sentences, searchPattern):
         if re.search(searchPattern, sentence.lower()):
             matchedSen.append(sentence)
     return matchedSen
+
+#getting the total words per sentence excluding punctuations
+def getWordsPerSentences(sentences):
+    totalWords = 0
+    for sentence in sentences:
+        totalWords += len(sentence.split(" "))
+    return totalWords / len(sentences)
+
   
 # Geting user details 
 welcomeUser()
@@ -85,6 +93,8 @@ articleWord = tokenizeWords(articleSentences)
 #analysing 
 searchPattern = "[0-9]|[%$£€]|investor|market|stock|profit|loss"
 keySentences = extractKeySen(articleSentences, searchPattern)
+wordsPerSentences = getWordsPerSentences(articleSentences)
 
 #print for testing
-print(keySentences)
+print("\n Got:")
+print(wordsPerSentences)
