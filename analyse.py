@@ -1,5 +1,10 @@
 from random_username.generate import generate_username
+import nltk
 from nltk.tokenize import sent_tokenize, word_tokenize
+nltk.download('wordnet')
+from nltk.stem import WordNetLemmatizer
+word_lemmatizer = WordNetLemmatizer()
+
 import re
 
 # welcome user 
@@ -86,7 +91,7 @@ def cleanseWordList (words):
     for word in words:
         cleanseWord = word.replace(".", "").lower()
         if not (re.search(invalidWordPattern, cleanseWord)) and len(word) > 1:
-            cleanseWords.append(cleanseWord)
+            cleanseWords.append(word_lemmatizer.lemmatize(cleanseWord))
     return cleanseWords
     
   
