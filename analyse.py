@@ -79,6 +79,16 @@ def getWordsPerSentences(sentences):
         totalWords += len(sentence.split(" "))
     return totalWords / len(sentences)
 
+#filter rawtokenize word list to only include valid english word
+def cleanseWordList (words):
+    cleanseWords = []
+    invalidWordPattern = "[^a-zA-z-+]"
+    for word in words:
+        cleanseWord = word.replace(".", "").lower()
+        if not (re.search(invalidWordPattern, cleanseWord)) and len(word) > 1:
+            cleanseWords.append(cleanseWord)
+    return cleanseWords
+    
   
 # Geting user details 
 welcomeUser()
@@ -90,11 +100,15 @@ articleTextRaw = getArticle()
 articleSentences = tokenizeSentences(articleTextRaw)
 articleWord = tokenizeWords(articleSentences)
 
-#analysing 
+#analysing Sentences 
 searchPattern = "[0-9]|[%$£€]|investor|market|stock|profit|loss"
 keySentences = extractKeySen(articleSentences, searchPattern)
 wordsPerSentences = getWordsPerSentences(articleSentences)
 
+
+#analysing words
+articleWordsCleanse = cleanseWordList(articleWord)
+
 #print for testing
 print("\n Got:")
-print(wordsPerSentences)
+print(articleWordsCleanse)
