@@ -1,13 +1,16 @@
 from random_username.generate import generate_username
+import re
 import nltk
 from nltk.stem import WordNetLemmatizer
 from nltk.tokenize import sent_tokenize, word_tokenize
-from nltk.corpus import wordnet
+from nltk.corpus import wordnet, stopwords
+nltk.download('stopwords')
 nltk.download('wordnet')
 nltk.download('averaged_perceptron_tagger')
 word_lemmatizer = WordNetLemmatizer()
+stopWords = set(stopwords.words('english'))
 
-import re
+
 
 # welcome user 
 def welcomeUser () :
@@ -110,15 +113,15 @@ def cleanseWordList (posTaggedWordTuples):
         word = posTaggedWordTuple[0]
         pos = posTaggedWordTuple[1]
         cleanseWord = word.replace(".", "").lower()
-        if not (re.search(invalidWordPattern, cleanseWord)) and len(word) > 1:
+        if not (re.search(invalidWordPattern, cleanseWord)) and len(word) > 1 and cleanseWord not in stopWords:
             cleanseWords.append(word_lemmatizer.lemmatize(cleanseWord, treebankPosToWordnetPos(pos)))
     return cleanseWords
     
   
 # Geting user details 
-welcomeUser()
-userName = getUserName()
-welcomeMessage(userName)
+# welcomeUser()
+# userName = getUserName()
+# welcomeMessage(userName)
 
 #Extract and tokenize Text
 articleTextRaw = getArticle()
