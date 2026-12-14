@@ -1,8 +1,10 @@
 from random_username.generate import generate_username
 import nltk
-from nltk.tokenize import sent_tokenize, word_tokenize
-nltk.download('wordnet')
 from nltk.stem import WordNetLemmatizer
+from nltk.tokenize import sent_tokenize, word_tokenize
+from nltk.corpus import wordnet
+nltk.download('wordnet')
+nltk.download('averaged_perceptron_tagger')
 word_lemmatizer = WordNetLemmatizer()
 
 import re
@@ -84,14 +86,32 @@ def getWordsPerSentences(sentences):
         totalWords += len(sentence.split(" "))
     return totalWords / len(sentences)
 
-#filter rawtokenize word list to only include valid english word
-def cleanseWordList (words):
+#convert part of speech from pos_tag() function 
+# into wordnet compatible pos tag
+posToWordnetTag = {
+    "J": wordnet.ADJ,
+    "V": wordnet.VERB,
+    "N": wordnet.NOUN,
+    "R": wordnet.ADV 
+}
+
+def treebankPosToWordnetPos(partOfSpeech):
+    posFirstChar = partOfSpeech[0]
+    if posFirstChar in posToWordnetTag:
+        return posToWordnetTag[posFirstChar]
+    return wordnet.NOUN
+
+#filter raw list (words, POS) tuple to a list of strings
+# that only include valid english word
+def cleanseWordList (posTaggedWordTuples):
     cleanseWords = []
     invalidWordPattern = "[^a-zA-z-+]"
-    for word in words:
+    for posTaggedWordTuple in posTaggedWordTuples:
+        word = posTaggedWordTuple[0]
+        pos = posTaggedWordTuple[1]
         cleanseWord = word.replace(".", "").lower()
         if not (re.search(invalidWordPattern, cleanseWord)) and len(word) > 1:
-            cleanseWords.append(word_lemmatizer.lemmatize(cleanseWord))
+            cleanseWords.append(word_lemmatizer.lemmatize(cleanseWord, treebankPosToWordnetPos(pos)))
     return cleanseWords
     
   
@@ -112,7 +132,9 @@ wordsPerSentences = getWordsPerSentences(articleSentences)
 
 
 #analysing words
-articleWordsCleanse = cleanseWordList(articleWord)
+wordsPosTagged = nltk.pos_tag(articleWord)
+articleWordsCleanse = cleanseWordList(wordsPosTagged)
+
 
 #print for testing
 print("\n Got:")
