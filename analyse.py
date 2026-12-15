@@ -4,6 +4,7 @@ import nltk
 from nltk.stem import WordNetLemmatizer
 from nltk.tokenize import sent_tokenize, word_tokenize
 from nltk.corpus import wordnet, stopwords
+from wordcloud import WordCloud
 nltk.download('stopwords')
 nltk.download('wordnet')
 nltk.download('averaged_perceptron_tagger')
@@ -138,7 +139,12 @@ wordsPerSentences = getWordsPerSentences(articleSentences)
 wordsPosTagged = nltk.pos_tag(articleWord)
 articleWordsCleanse = cleanseWordList(wordsPosTagged)
 
+#Generate wordcloud
+seperator = " "
+wordcloud = WordCloud(width = 1000, height=700, \
+     background_color="salmon",colormap="Set3", collocations=False,).generate(seperator.join(articleWordsCleanse))
+wordcloud.to_file("results/wordcloud.png")
 
 #print for testing
-print("\n Got:")
-print(articleWordsCleanse)
+print("DONE!")
+
