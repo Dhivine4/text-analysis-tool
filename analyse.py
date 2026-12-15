@@ -4,12 +4,16 @@ import nltk
 from nltk.stem import WordNetLemmatizer
 from nltk.tokenize import sent_tokenize, word_tokenize
 from nltk.corpus import wordnet, stopwords
+from nltk.sentiment.vader import SentimentIntensityAnalyzer
 from wordcloud import WordCloud
 nltk.download('stopwords')
 nltk.download('wordnet')
 nltk.download('averaged_perceptron_tagger')
+nltk.download('vader_lexicon')
 word_lemmatizer = WordNetLemmatizer()
 stopWords = set(stopwords.words('english'))
+sentimentAnalyser = SentimentIntensityAnalyzer()
+
 
 
 
@@ -120,9 +124,9 @@ def cleanseWordList (posTaggedWordTuples):
     
   
 # Geting user details 
-# welcomeUser()
-# userName = getUserName()
-# welcomeMessage(userName)
+welcomeUser()
+userName = getUserName()
+welcomeMessage(userName)
 
 #Extract and tokenize Text
 articleTextRaw = getArticle()
@@ -145,6 +149,11 @@ wordcloud = WordCloud(width = 1000, height=700, \
      background_color="salmon",colormap="Set3", collocations=False,).generate(seperator.join(articleWordsCleanse))
 wordcloud.to_file("results/wordcloud.png")
 
+#run sentiment analysis
+sentimentResult = sentimentAnalyser.polarity_scores(articleTextRaw)
+
 #print for testing
-print("DONE!")
+
+print(sentimentResult)
+
 
