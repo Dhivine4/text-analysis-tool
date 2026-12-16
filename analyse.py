@@ -1,6 +1,6 @@
 from random_username.generate import generate_username
 import re
-import nltk
+import nltk, json
 from nltk.stem import WordNetLemmatizer
 from nltk.tokenize import sent_tokenize, word_tokenize
 from nltk.corpus import wordnet, stopwords
@@ -145,15 +145,31 @@ articleWordsCleanse = cleanseWordList(wordsPosTagged)
 
 #Generate wordcloud
 seperator = " "
+wordCloudFilePath = "results/wordcloud.png"
 wordcloud = WordCloud(width = 1000, height=700, \
      background_color="salmon",colormap="Set3", collocations=False,).generate(seperator.join(articleWordsCleanse))
-wordcloud.to_file("results/wordcloud.png")
+wordcloud.to_file(wordCloudFilePath)
 
 #run sentiment analysis
 sentimentResult = sentimentAnalyser.polarity_scores(articleTextRaw)
 
-#print for testing
+#colate Analyses into one dictionary 
+finalResult = {
+    "username": userName,
+    "data":{
+        "keySenetences": keySentences,
+        "wordsPerSentence": round(wordsPerSentences, 1),
+        "sentiment": sentimentResult,
+        "wordCloudFilePath": wordCloudFilePath,
+    },
+    "metadata": {
+        "sentencesAnalysed": len(articleSentences),
+        "wordAnalysed": len(articleWordsCleanse),
+    }
+}
 
-print(sentimentResult)
+finalResultJson = json.dumps(finalResult, indent=4)
+#print for testing
+print(finalResult)
 
 
